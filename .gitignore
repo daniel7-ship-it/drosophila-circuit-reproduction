@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+/sources/
+/data/*
+!/data/source_hashes.json
+/results/

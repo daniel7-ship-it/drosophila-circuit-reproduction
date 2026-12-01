@@ -1,0 +1,28 @@
+{
+  "status": "reduced-circuit exploratory test; NOT whole-brain reproduction",
+  "target": "author notebook Fig5g JON CE versus F drive to aBN1; published panel verification pending",
+  "dt_ms": 0.1,
+  "duration_ms": 1000,
+  "rates_hz": [
+    0,
+    20,
+    100,
+    220
+  ],
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "criterion": "descriptive only until published panel inspected",
+  "parameters": {
+    "rest_mV": -52,
+    "threshold_mV": -45,
+    "tau_m_ms": 20,
+    "tau_syn_ms": 5,
+    "refractory_ms": 2.2,
+    "delay_ms": 1.8,
+    "weight_mV": 0.275
+  },
+  "omitted": "all neurons outside JON CE/F and aBN1; indirect inhibitory pathways omitted"
+}
