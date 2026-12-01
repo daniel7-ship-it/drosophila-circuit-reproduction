@@ -17,3 +17,37 @@ Output: results/demo.png, rates.csv and controls.json. No Microduck files were e
 Source: Shiu et al. (2024), A Drosophila computational brain model reveals sensorimotor processing, https://doi.org/10.1038/s41586-024-07763-9 ; author repository https://github.com/philshiu/Drosophila_brain_model . Pinned revision: the REVISION constant in prepare_data.py. Data preparation retrieves the author repository license into sources/LICENSE. AI wrote this prototype; the user has not yet reviewed or explained it.
 
 See CHECKPOINT.md for unfinished scientific requirements.
+
+
+## Watch the circuit drive a Microduck reflex
+
+Use Windows with 64-bit Python 3.14 (including Tk), Git, and a graphical desktop.
+After the circuit setup above, run these commands from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r microduck/requirements.txt
+.\.venv\Scripts\python.exe -m pip install torch==2.14.1+cpu --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe microduck/setup_assets.py
+.\Open-Microduck-Reflex.cmd
+```
+
+Click **Induce Right** to steer through the synthetic electrode decoder. While
+the duck turns, try **Weak tap**, **Tap antenna**, and **Strong tap**. The graph
+shows cumulative aBN1 spikes. A tap that yields at least 20 spikes in one second
+triggers the illustrative nod. Uncheck **Fly pathway enabled** and repeat the
+tap to compare. These are simulated neural signals and a reduced fly model with
+a hand-designed robot gesture. Reproduction of the published subtype response
+remains open.
+
+Run the matched steering and reflex check with:
+
+```powershell
+$env:PYTHONPATH = 'microduck/src'
+.\.venv\Scripts\python.exe -m unittest test_fly_reflex -v
+```
+
+The [Pollen Robotics scene](https://github.com/pollen-robotics/microduck_rl) and
+[pretrained policy](https://huggingface.co/pollen-robotics/microduck-policies)
+are downloaded at pinned revisions. Their licenses apply separately. The
+bundled electrode-decoder checkpoints were trained on synthetic signals for this
+project's Microduck integration.

@@ -4,3 +4,7 @@ __pycache__/
 /data/*
 !/data/source_hashes.json
 /results/
+
+/microduck/upstream/
+/microduck/models/velstand.onnx
+*.download
