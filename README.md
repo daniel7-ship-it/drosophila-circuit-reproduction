@@ -5,7 +5,7 @@ Status: exploratory reduced model, published reproduction incomplete.
 Set up with Python 3.14 in PowerShell from this directory. The data preparation step downloads about 87 MB from the authors and verifies the input checksums.
 
 ```powershell
-python -m venv .venv
+py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe prepare_data.py
 .\.venv\Scripts\python.exe run.py
@@ -21,13 +21,14 @@ See CHECKPOINT.md for unfinished scientific requirements.
 
 ## Watch the circuit drive a Microduck reflex
 
-Use Windows with 64-bit Python 3.14 (including Tk), Git, and a graphical desktop.
+Use Windows with 64-bit Python 3.12 (including Tk), Git, and a graphical desktop. The circuit uses Python 3.14 in its own environment.
 After the circuit setup above, run these commands from the repository root:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r microduck/requirements.txt
-.\.venv\Scripts\python.exe -m pip install torch==2.14.1+cpu --index-url https://download.pytorch.org/whl/cpu
-.\.venv\Scripts\python.exe microduck/setup_assets.py
+py -3.12 -m venv microduck/.venv
+.\microduck\.venv\Scripts\python.exe -m pip install -r microduck/requirements.txt
+.\microduck\.venv\Scripts\python.exe -m pip install torch==2.14.1+cpu --index-url https://download.pytorch.org/whl/cpu
+.\microduck\.venv\Scripts\python.exe microduck/setup_assets.py
 .\Open-Microduck-Reflex.cmd
 ```
 
@@ -43,7 +44,7 @@ Run the matched steering and reflex check with:
 
 ```powershell
 $env:PYTHONPATH = 'microduck/src'
-.\.venv\Scripts\python.exe -m unittest test_fly_reflex -v
+.\microduck\.venv\Scripts\python.exe -m unittest test_fly_reflex -v
 ```
 
 The [Pollen Robotics scene](https://github.com/pollen-robotics/microduck_rl) and

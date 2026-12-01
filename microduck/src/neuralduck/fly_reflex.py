@@ -3,7 +3,6 @@ import json
 import math
 from pathlib import Path
 import subprocess
-import sys
 
 WINDOW_SECONDS = 1.0
 SPIKE_THRESHOLD = 20
@@ -18,7 +17,7 @@ def load_responses(project):
         "print(json.dumps([simulate('neu_JON_CE', rate, seed=11, ablate=cut, return_spike_times=True)[0] "
         "for rate, cut in [(100, False), (100, True), (0, False), (20, False), (220, False)]]))"
     )
-    result = subprocess.run([sys.executable, "-c", code],
+    result = subprocess.run([str(fly / ".venv/Scripts/python.exe"), "-c", code],
                             cwd=fly, check=True, capture_output=True, text=True, timeout=30)
     return tuple(json.loads(result.stdout))
 
