@@ -14,7 +14,7 @@ py -3.14 -m venv .venv
 
 Output: results/demo.png, rates.csv and controls.json. No Microduck files were edited. Robot integration was skipped because an antennal grooming interneuron response does not provide a justified duck locomotion command.
 
-Source: Shiu et al. (2024), A Drosophila computational brain model reveals sensorimotor processing, https://doi.org/10.1038/s41586-024-07763-9 ; author repository https://github.com/philshiu/Drosophila_brain_model . Pinned revision: the REVISION constant in prepare_data.py. Data preparation retrieves the author repository license into sources/LICENSE. AI wrote this prototype; the user has not yet reviewed or explained it.
+Source: Shiu et al. (2024), A Drosophila computational brain model reveals sensorimotor processing, https://doi.org/10.1038/s41586-024-07763-9 ; author repository https://github.com/philshiu/Drosophila_brain_model . Pinned revision: the REVISION constant in prepare_data.py. Data preparation retrieves the author repository license into sources/LICENSE.
 
 See CHECKPOINT.md for unfinished scientific requirements.
 
