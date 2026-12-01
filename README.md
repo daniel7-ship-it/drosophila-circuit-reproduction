@@ -1,5 +1,7 @@
 # Antennal sensory circuit prototype
 
+I lead this personal project and set its research goals. I use AI assistance to write, debug, and test the Python code as I work through the circuit model and simulator.
+
 Status: exploratory reduced model, published reproduction incomplete.
 
 Set up with Python 3.14 in PowerShell from this directory. The data preparation step downloads about 87 MB from the authors and verifies the input checksums.
